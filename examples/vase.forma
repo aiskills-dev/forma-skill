@@ -1,0 +1,2 @@
+units("mm")
+vase = revolve([(0,0),(30,0),(40,25),(25,60),(15,80),(20,90)], segs=48) | shell(2.5, open_top=true)

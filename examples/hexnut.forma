@@ -1,0 +1,2 @@
+units("mm")
+nut = cyl(8, 6, segs=6) | cut(cyl(4, 10))

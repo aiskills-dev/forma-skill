@@ -1,0 +1,4 @@
+units("mm")
+head = cyl(7, 4, segs=6, z0=-4)
+shaft = thread(3.2, 4, 1.0, 12)
+bolt = head | add(shaft)

@@ -1,0 +1,4 @@
+units("mm")
+run = pipe(12, 9, 80)
+branch = pipe(12, 9, 50) | rot(90, 0, 0)
+tee = run | add(branch)

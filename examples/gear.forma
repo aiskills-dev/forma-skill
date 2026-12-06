@@ -1,0 +1,2 @@
+units("mm")
+gear = gear(20, module=2, h=8, pressure_angle=20, bore=6)
