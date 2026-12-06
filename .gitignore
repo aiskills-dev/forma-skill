@@ -1,0 +1,4 @@
+*.glb
+*.stl
+*.3mf
+node_modules/
