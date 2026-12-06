@@ -53,7 +53,7 @@ Keywords: forma skill, Forma-Pipe, forma 3d, forma MCP, forma CLI, forma-3d npm,
 ### Option 1: run a recipe
 
 ```bash
-git clone https://github.com/aiskills-dev/forma-skill.git
+git clone https://github.com/craftlab-ai/forma-skill.git
 cd forma-skill
 npx -y forma-3d eval --strict --out vase.glb --render vase.png < examples/vase.forma
 ```
@@ -62,7 +62,7 @@ npx -y forma-3d eval --strict --out vase.glb --render vase.png < examples/vase.f
 
 ```bash
 # Claude Code
-git clone https://github.com/aiskills-dev/forma-skill ~/.claude/skills/forma-skill
+git clone https://github.com/craftlab-ai/forma-skill ~/.claude/skills/forma-skill
 ```
 
 Codex and others: copy `SKILL.md` and `examples/` to where your agent loads skills. Needs Node 18+.
