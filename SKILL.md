@@ -1,6 +1,11 @@
 ---
 name: forma-skill
 description: Model 3D parts with Forma (wrong-nebula/forma) using tested recipes. Use when an agent must make a vase, flange, enclosure, gear, hex nut, bolt, pipe tee or a simple house as watertight 3D and export .glb, .stl, .3mf or a PNG preview. Covers Forma-Pipe patterns, pitfalls and a verify loop.
+license: MIT
+compatibility: Requires Node.js 18+ and network access (npx fetches forma-3d from npm on first run).
+metadata:
+  author: craftlab-ai
+  version: "0.1.0"
 ---
 
 # Forma Skill
@@ -9,7 +14,7 @@ Forma is a pure-Rust 3D modeling engine for agents. This skill does not replace 
 
 ## Run it
 
-No install:
+No install, but you need Node.js 18+ (npx downloads `forma-3d` on first run):
 
     npx -y forma-3d eval --strict --out part.glb --render part.png < part.forma
 
