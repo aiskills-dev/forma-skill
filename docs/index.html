@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma Skill — Watertight 3D CAD Modeling for AI Coding Agents · CraftLab AI</title>
+<meta name="description" content="Tested Forma-Pipe recipes and strict verification harness teaching AI coding agents to model watertight 3D CAD assets (GLB, STL, 3MF, STEP) with npx forma-3d.">
+<meta name="keywords" content="forma skill, forma-pipe, forma 3d, 3d modeling ai agents, cad, glb, stl, 3mf, step, watertight mesh, craftlab ai">
+<link rel="canonical" href="https://craftlab-ai.github.io/forma-skill/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CraftLab AI">
+<meta property="og:title" content="Forma Skill — Watertight 3D CAD Recipes for AI Agents">
+<meta property="og:description" content="8 tested Forma-Pipe recipes with strict WT=ok NM=0 verification in one npx command.">
+<meta property="og:url" content="https://craftlab-ai.github.io/forma-skill/">
+<meta property="og:image" content="https://craftlab-ai.github.io/forma-skill/assets/vase.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forma Skill — Watertight 3D CAD for AI Agents">
+<meta name="twitter:description" content="8 tested Forma-Pipe recipes, pitfalls guide, and shape-to-op map. Part of CraftLab AI.">
+<meta name="twitter:image" content="https://craftlab-ai.github.io/forma-skill/assets/vase.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "forma-skill",
+  "codeRepository": "https://github.com/craftlab-ai/forma-skill",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://craftlab-ai.github.io/forma-skill/",
+  "description": "Tested Forma-Pipe recipes and strict verification harness teaching AI coding agents to model watertight 3D CAD assets.",
+  "author": {"@type": "Organization", "@id": "https://craftlab-ai.github.io/#org", "name": "CraftLab AI", "url": "https://craftlab-ai.github.io/"}
+}
+</script>
+<style>
+:root{
+  --bg:#0A0A0B;--surface:#121316;--surface-2:#191B20;--ink:#F6F7F2;
+  --muted:#A1A7B3;--line:#252830;--lime:#C8F542;--lime-ink:#0A0A0B;--radius:16px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font:500 17px/1.6 'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--ink);background:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:36px 36px;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em}
+.brand .dot{width:10px;height:10px;border-radius:3px;background:var(--lime);display:inline-block}
+.brand span.subbrand{color:var(--muted);font-weight:600}
+.bar nav{display:flex;gap:24px;align-items:center;font:600 13px 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.bar nav a{text-decoration:none;transition:color .15s}
+.bar nav a:hover{color:var(--ink)}
+.bar .go{background:var(--lime);color:var(--lime-ink);padding:8px 15px;border-radius:10px;font-weight:800}
+.hero{padding:84px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 12px 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--surface);color:var(--lime);margin-bottom:22px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block}
+h1{font:800 clamp(38px,5.4vw,64px)/1.03 'Inter',system-ui,sans-serif;letter-spacing:-.035em}
+h1 .accent{color:var(--lime)}
+.sub{margin-top:20px;max-width:38em;font-size:18px;color:var(--muted);line-height:1.58}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--lime);border-radius:12px;padding:12px 20px;font:700 15px 'Inter',system-ui,sans-serif;text-decoration:none;background:var(--lime);color:var(--lime-ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.shot-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.shot-card img{width:100%;height:auto;border-radius:10px;display:block}
+.shot-cap{margin-top:10px;font:600 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--muted);display:flex;justify-content:space-between;padding:0 4px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.kicker{font:700 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+h2{font:800 clamp(28px,3.8vw,42px)/1.08 'Inter',system-ui,sans-serif;letter-spacing:-.025em;margin-bottom:16px}
+.lead{max-width:44em;font-size:18px;color:var(--muted)}
+.pillars,.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.pillar,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.pillar .idx,.card .tag{font:700 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--lime)}
+.pillar h3,.card h3{font:800 18px 'Inter',system-ui,sans-serif;margin:8px 0 6px}
+.pillar p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.card img{width:100%;border-radius:10px;display:block;margin-bottom:10px;background:#0d0e11}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;overflow-x:auto;font:500 14px/1.65 'JetBrains Mono',ui-monospace,monospace;color:#E5E7EB;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+footer a{text-decoration:none}
+@media (max-width:920px){.hero-grid,.pillars,.gallery{grid-template-columns:1fr 1fr}.bar nav a.hide-sm{display:none}}
+@media (max-width:560px){.hero-grid,.pillars,.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://craftlab-ai.github.io/">
+      <span class="dot"></span>
+      <span>CraftLab AI</span>
+      <span class="subbrand">/ forma-skill</span>
+    </a>
+    <nav>
+      <a class="hide-sm" href="#recipes">Recipes</a>
+      <a class="hide-sm" href="#features">Harness</a>
+      <a class="hide-sm" href="#quickstart">Quickstart</a>
+      <a class="go" href="https://github.com/craftlab-ai/forma-skill">GitHub &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:0">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">SKILL.md &middot; WT=ok NM=0 &middot; npx forma-3d</span>
+        <h1>Watertight <span class="accent">3D CAD</span> for AI coding agents.</h1>
+        <p class="sub">
+          Eight tested Forma-Pipe recipes and a strict verification harness that teach Claude Code, Codex, and Cursor to build watertight GLB, STL, 3MF, and STEP parts in one <code>npx</code> command.
+        </p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/craftlab-ai/forma-skill">View Repository</a>
+          <a class="btn alt" href="#recipes">Browse 8 Recipes</a>
+        </div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/vase.png" alt="Parametric vase rendered with Forma-Pipe">
+        <div class="shot-cap">
+          <span>examples/vase.forma</span>
+          <span>WT=ok &middot; NM=0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker">Verification Harness</div>
+      <h2>Built for zero-guesswork 3D generation.</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="idx">01 / STRICT</span>
+          <h3>8 / 8 Watertight</h3>
+          <p>Every <code>.forma</code> example passes <code>--strict</code> with <code>WT=ok NM=0</code> in CI.</p>
+        </div>
+        <div class="pillar">
+          <span class="idx">02 / ZERO SETUP</span>
+          <h3>One npx Command</h3>
+          <p>Runs via <code>npx -y forma-3d</code> without installing Blender or heavy CAD suites.</p>
+        </div>
+        <div class="pillar">
+          <span class="idx">03 / PITFALLS</span>
+          <h3>Error-to-Fix Guide</h3>
+          <p>Documents real modeling pitfalls and maps shapes directly to Forma-Pipe ops.</p>
+        </div>
+        <div class="pillar">
+          <span class="idx">04 / EXPORTS</span>
+          <h3>CAD &amp; Mesh Ready</h3>
+          <p>Exports glTF/GLB, STL, 3MF, STEP, and PNG previews ready for print or web.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recipes">
+    <div class="wrap">
+      <div class="kicker">Tested Corpus</div>
+      <h2>Eight verified Forma-Pipe recipes.</h2>
+      <div class="gallery">
+        <div class="card"><img src="assets/vase.png" alt="Vase"><span class="tag">examples/vase.forma</span><h3>Vase</h3></div>
+        <div class="card"><img src="assets/flange.png" alt="Flange"><span class="tag">examples/flange.forma</span><h3>Flange</h3></div>
+        <div class="card"><img src="assets/enclosure.png" alt="Enclosure"><span class="tag">examples/enclosure.forma</span><h3>Enclosure</h3></div>
+        <div class="card"><img src="assets/gear.png" alt="Gear"><span class="tag">examples/gear.forma</span><h3>Gear</h3></div>
+        <div class="card"><img src="assets/hexnut.png" alt="Hex nut"><span class="tag">examples/hexnut.forma</span><h3>Hex Nut</h3></div>
+        <div class="card"><img src="assets/bolt.png" alt="Bolt"><span class="tag">examples/bolt.forma</span><h3>Bolt</h3></div>
+        <div class="card"><img src="assets/pipe_tee.png" alt="Pipe tee"><span class="tag">examples/pipe_tee.forma</span><h3>Pipe Tee</h3></div>
+        <div class="card"><img src="assets/house.png" alt="House"><span class="tag">examples/house.forma</span><h3>House</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="wrap">
+      <div class="kicker">Quickstart</div>
+      <h2>Run a recipe in one command.</h2>
+      <pre>git clone https://github.com/craftlab-ai/forma-skill.git
+cd forma-skill
+npx -y forma-3d eval --strict --out vase.glb --render vase.png &lt; examples/vase.forma</pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>CraftLab AI</strong> &mdash; forma-skill &middot; MIT</span>
+    <span><a href="https://craftlab-ai.github.io/">CraftLab Portal</a> &middot; <a href="https://github.com/craftlab-ai/forma-skill">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
